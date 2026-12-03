@@ -1,0 +1,175 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "Sand Sort Puzzle",
+  "@appTitle": { "description": "App name shown by the OS (task switcher)." },
+
+  "homeTitle": "SAND SORT",
+  "homeSubtitle": "TEST TUBE PUZZLE",
+  "homePlay": "PLAY · LEVEL {level}",
+  "@homePlay": { "placeholders": { "level": { "type": "int" } } },
+  "homeContinue": "CONTINUE · LEVEL {level}",
+  "@homeContinue": { "placeholders": { "level": { "type": "int" } } },
+  "homeLevels": "LEVELS",
+  "homeLevelsSolved": "{solved} of {total} levels solved",
+  "@homeLevelsSolved": {
+    "placeholders": { "solved": { "type": "int" }, "total": { "type": "int" } }
+  },
+
+  "settings": "Settings",
+  "@settings": { "description": "Accessibility label of the settings button." },
+  "back": "Back",
+  "close": "Close",
+  "home": "Home",
+  "next": "Next",
+  "skip": "Skip",
+  "gotIt": "Got it!",
+
+  "selectLevel": "SELECT LEVEL",
+  "levelBand": "{name} · {from}-{to}",
+  "@levelBand": {
+    "description": "Section header in level selection, e.g. 'EASY · 6-20'.",
+    "placeholders": {
+      "name": { "type": "String" },
+      "from": { "type": "int" },
+      "to": { "type": "int" }
+    }
+  },
+  "levelTile": "Level {level}",
+  "@levelTile": { "placeholders": { "level": { "type": "int" } } },
+  "levelTileCompleted": "Level {level}, {stars, plural, =1{1 star} other{{stars} stars}}",
+  "@levelTileCompleted": {
+    "placeholders": { "level": { "type": "int" }, "stars": { "type": "int" } }
+  },
+  "levelTileLocked": "Level {level} locked",
+  "@levelTileLocked": { "placeholders": { "level": { "type": "int" } } },
+  "hintMystery": "mystery",
+  "hintSpecial": "special",
+
+  "difficultyTutorial": "Tutorial",
+  "difficultyEasy": "Easy",
+  "difficultyMedium": "Medium",
+  "difficultyHard": "Hard",
+  "difficultyExpert": "Expert",
+  "difficultyMaster": "Master",
+  "difficultyChallenge": "Challenge",
+  "difficultyLegend": "Legend",
+  "difficultyMythic": "Mythic",
+  "difficultyImmortal": "Immortal",
+
+  "levelLabel": "LEVEL {level}",
+  "@levelLabel": { "placeholders": { "level": { "type": "int" } } },
+  "movesLabel": "MOVES {moves}",
+  "@movesLabel": { "placeholders": { "moves": { "type": "int" } } },
+  "movesWithTarget": "MOVES {moves} / {target}",
+  "@movesWithTarget": {
+    "placeholders": { "moves": { "type": "int" }, "target": { "type": "int" } }
+  },
+  "restartLevel": "Restart level",
+  "newMechanic": "NEW: {text}",
+  "@newMechanic": { "placeholders": { "text": { "type": "String" } } },
+
+  "mechanicPour": "Tap a tube, then tap another to pour its sand",
+  "mechanicSameColor": "Only matching colors stack",
+  "mechanicPowerUps": "Undo, Shuffle and Add Tube",
+  "mechanicPlanAhead": "Plan several moves ahead",
+  "mechanicOneSpareTube": "Only one spare tube!",
+  "mechanicBiggerBoards": "Bigger boards",
+  "mechanicScattered": "One color is scattered through nearly every tube",
+  "mechanicMystery": "Mystery sand: hidden colors reveal when they reach the top",
+  "mechanicTallTubes": "Special level: taller tubes",
+  "mechanicMoveTargets": "Move targets: finish within the goal for 3 stars",
+  "mechanicLegend": "Legend levels: brutal boards, little room for mistakes",
+  "mechanicMythic": "Mythic levels: the full palette, almost no room to breathe",
+  "mechanicImmortal": "Immortal levels: every board pushed to the limit",
+
+  "restartTitle": "RESTART?",
+  "restartBody": "Start this level over?\nYour unlocked levels are kept.",
+  "cancel": "CANCEL",
+  "restart": "RESTART",
+  "noMovesTitle": "NO MOVES LEFT",
+  "noMovesBody": "There are no legal moves. Try a power-up or restart.",
+  "undo": "UNDO",
+  "shuffle": "SHUFFLE",
+  "addTube": "ADD TUBE",
+  "timeUpTitle": "TIME'S UP!",
+  "timeUpBody": "The clock ran out. Give it another go!",
+  "retry": "RETRY",
+  "homeButton": "HOME",
+  "specialLevelTitle": "SPECIAL LEVEL",
+  "specialLevelBody": "Taller tubes hold {capacity} layers of sand each.\nSort {colors} colors.",
+  "@specialLevelBody": {
+    "placeholders": { "capacity": { "type": "int" }, "colors": { "type": "int" } }
+  },
+  "specialLevelBodyMystery": "Taller tubes hold {capacity} layers of sand each.\nSort {colors} colors - and watch out for mystery sand!",
+  "@specialLevelBodyMystery": {
+    "placeholders": { "capacity": { "type": "int" }, "colors": { "type": "int" } }
+  },
+  "play": "PLAY",
+
+  "levelCompleteTitle": "LEVEL COMPLETE!",
+  "levelSolvedIn": "Level {level} solved in",
+  "@levelSolvedIn": { "placeholders": { "level": { "type": "int" } } },
+  "movesCount": "{count, plural, =1{1 MOVE} other{{count} MOVES}}",
+  "@movesCount": { "placeholders": { "count": { "type": "int" } } },
+  "goalReached": "Goal of {target} reached!",
+  "@goalReached": { "placeholders": { "target": { "type": "int" } } },
+  "goalMoves": "Goal: {target} moves",
+  "@goalMoves": { "placeholders": { "target": { "type": "int" } } },
+  "continueButton": "CONTINUE",
+  "allLevelsDone": "ALL LEVELS DONE!",
+  "replayLevel": "Replay level",
+
+  "noUndosLeft": "No undos left - restart the level to refill power-ups.",
+  "noShufflesLeft": "No shuffles left - restart the level to refill power-ups.",
+  "noExtraTubesLeft": "No extra tubes left - restart the level to refill power-ups.",
+  "nothingToUndo": "Nothing to undo yet.",
+  "powerUpSemantics": "{name}, {count} left",
+  "@powerUpSemantics": {
+    "placeholders": { "name": { "type": "String" }, "count": { "type": "int" } }
+  },
+
+  "tutorialTapTube": "Tap a Tube to Pick It Up",
+  "tutorialTapAnother": "Tap another tube to pour into it",
+  "tutorialSameColor": "Only sand of the same color can be poured together.",
+  "tutorialSameColorIntro": "Tap a Tube to Pick It Up\nOnly matching colors can stack!",
+  "skipTutorial": "Skip tutorial",
+  "tutorialUndoBody": "Take back your last move.",
+  "tutorialShuffleBody": "Remix the sand into a new, still-solvable puzzle.",
+  "tutorialAddTubeBody": "Get an extra empty tube for this level.",
+
+  "settingsTitle": "SETTINGS",
+  "sectionAudio": "AUDIO",
+  "sectionAppearance": "APPEARANCE",
+  "sectionGeneral": "GENERAL",
+  "soundEffects": "Sound Effects",
+  "music": "Music",
+  "vibration": "Vibration",
+  "theme": "Theme",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystem": "System",
+  "language": "Language",
+  "languageTitle": "LANGUAGE",
+  "howToPlay": "How to Play",
+  "resume": "RESUME",
+  "restartLevelButton": "RESTART LEVEL",
+  "exitToHome": "EXIT TO HOME",
+  "done": "DONE",
+
+  "howToPlayTitle": "HOW TO PLAY",
+  "htpGoalTitle": "Sort the sand",
+  "htpGoalBody": "Fill every tube with a single color of sand to clear the level.",
+  "htpPourTitle": "Tap to pour",
+  "htpPourBody": "Tap a tube to pick it up, then tap another tube to pour the top sand into it.",
+  "htpMatchTitle": "Match colors",
+  "htpMatchBody": "Sand can only go into an empty tube or onto the same color - and only if there is room.",
+  "htpPowerUpsTitle": "Use power-ups",
+  "htpPowerUpsBody": "Stuck? Undo a move, shuffle the sand or add an extra tube. Restarting a level refills them.",
+  "htpStarsTitle": "Earn stars",
+  "htpStarsBody": "Finish in fewer moves for 3 stars. Watch out for mystery sand, timed levels and taller tubes!",
+  "pageIndicator": "Step {current} of {total}",
+  "@pageIndicator": {
+    "placeholders": { "current": { "type": "int" }, "total": { "type": "int" } }
+  }
+}
