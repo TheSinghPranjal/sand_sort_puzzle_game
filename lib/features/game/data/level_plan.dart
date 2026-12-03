@@ -93,8 +93,9 @@ class LevelPlan {
   static bool _mysteryFor(int id) {
     if (id < mysteryIntroLevel ||
         id >= legendStart ||
-        _timedLevels.contains(id))
+        _timedLevels.contains(id)) {
       return false;
+    }
     if (id <= 100) return id % 5 == 2;
     return id % 5 == 2 || id % 5 == 4;
   }

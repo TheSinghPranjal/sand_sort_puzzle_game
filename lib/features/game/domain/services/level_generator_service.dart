@@ -171,8 +171,9 @@ class LevelGeneratorService {
         for (var f = 0; f < t.length; f++) {
           for (var to = 0; to < t.length; to++) {
             if (f == lastTo && to == lastFrom) continue;
-            if (GameRulesService.canMoveRaw(t, f, to, capacity))
+            if (GameRulesService.canMoveRaw(t, f, to, capacity)) {
               moves.add([f, to]);
+            }
           }
         }
         if (moves.isEmpty) break;

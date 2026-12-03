@@ -75,8 +75,9 @@ class _GameScreenState extends ConsumerState<GameScreen>
         s == null ||
         !s.level.isSpecial ||
         s.moveCount > 0 ||
-        s.undoHistory.isNotEmpty)
+        s.undoHistory.isNotEmpty) {
       return;
+    }
     _c.setPaused('dialog', true);
     await _guardPopup(
       () => showSpecialLevelPopup(

@@ -48,8 +48,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         // Locked or malformed levels can never be opened directly.
         redirect: (context, state) {
           final id = int.tryParse(state.pathParameters['level'] ?? '');
-          if (id == null || !ref.read(progressProvider).isUnlocked(id))
+          if (id == null || !ref.read(progressProvider).isUnlocked(id)) {
             return '/levels';
+          }
           return null;
         },
         pageBuilder: (context, state) => _fade(

@@ -270,6 +270,10 @@ void main() {
     // Exit via settings.
     await tester.tap(find.bySemanticsLabel('Settings'));
     await tester.pump(const Duration(milliseconds: 400));
+    // On a 360x780 dp screen the in-game settings panel scrolls; the exit
+    // button sits below the fold.
+    await tester.ensureVisible(find.text('EXIT TO HOME'));
+    await tester.pump(const Duration(milliseconds: 100));
     await tester.tap(find.text('EXIT TO HOME'));
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pump(const Duration(milliseconds: 500));

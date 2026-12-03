@@ -311,8 +311,9 @@ class GameController extends Notifier<GameState?> {
       useSeed,
     );
     final now = state;
-    if (now == null || now.sessionId != s.sessionId || !now.isBusy)
+    if (now == null || now.sessionId != s.sessionId || !now.isBusy) {
       return PowerUpResult.busy;
+    }
 
     final tubes = [
       for (var i = 0; i < s.tubes.length; i++)
@@ -381,8 +382,9 @@ class GameController extends Notifier<GameState?> {
     if (s == null ||
         s.remainingSeconds == null ||
         s.isLevelCompleted ||
-        s.isTimeUp)
+        s.isTimeUp) {
       return;
+    }
     _timer = Timer.periodic(const Duration(seconds: 1), (_) => tick());
   }
 
@@ -430,8 +432,9 @@ class GameController extends Notifier<GameState?> {
     if (s == null || s.isLevelCompleted || s.isTimeUp) return;
     final json = s.toSaveJson();
     final history = json['history'] as List;
-    if (history.length > 60)
+    if (history.length > 60) {
       json['history'] = history.sublist(history.length - 60);
+    }
     unawaited(_storage.writeJson(LocalStorageService.savedGameKey, json));
   }
 
@@ -497,8 +500,9 @@ class GameController extends Notifier<GameState?> {
     final actual = <int, int>{};
     final ids = <int>{};
     for (final t in tubes) {
-      if (t.capacity != level.tubeCapacity || t.layers.length > t.capacity)
+      if (t.capacity != level.tubeCapacity || t.layers.length > t.capacity) {
         return false;
+      }
       for (final b in t.layers) {
         if (!ids.add(b.id)) return false;
         actual[b.colorId] = (actual[b.colorId] ?? 0) + 1;
