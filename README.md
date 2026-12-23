@@ -1,4 +1,4 @@
-# Sand Sort Puzzle
+# Sand Sort : Puzzle Game
 
 Pour layered sand between test tubes until every tube holds a single colour.
 Tap a tube to lift it, tap another to pour into it. Undo, shuffle and extra

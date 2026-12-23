@@ -1,6 +1,6 @@
 {
-    "name": "sand_sort_puzzle_game",
-    "short_name": "sand_sort_puzzle_game",
+    "name": "Sand Sort : Puzzle Game",
+    "short_name": "Sand Sort : Puzzle Game",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0B0A2A",

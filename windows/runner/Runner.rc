@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "com.the_lazy_bear_club" "\0"
-            VALUE "FileDescription", "sand_sort_puzzle_game" "\0"
+            VALUE "FileDescription", "Sand Sort : Puzzle Game" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "sand_sort_puzzle_game" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 com.the_lazy_bear_club. All rights reserved." "\0"
             VALUE "OriginalFilename", "sand_sort_puzzle_game.exe" "\0"
-            VALUE "ProductName", "sand_sort_puzzle_game" "\0"
+            VALUE "ProductName", "Sand Sort : Puzzle Game" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

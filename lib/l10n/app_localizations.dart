@@ -106,7 +106,7 @@ abstract class AppLocalizations {
   /// App name shown by the OS (task switcher).
   ///
   /// In en, this message translates to:
-  /// **'Sand Sort Puzzle'**
+  /// **'Sand Sort : Puzzle Game'**
   String get appTitle;
 
   /// No description provided for @homeTitle.
