@@ -300,6 +300,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nothingToUndo => 'Nothing to undo yet.';
 
   @override
+  String get watchAdTitle => 'WATCH AD?';
+
+  @override
+  String get watchAdBodyUndo => 'Watch a short ad to get 1 extra undo.';
+
+  @override
+  String get watchAdBodyShuffle => 'Watch a short ad to get 1 extra shuffle.';
+
+  @override
+  String get watchAdBodyAddTube => 'Watch a short ad to get 1 extra tube.';
+
+  @override
+  String get watchAdConfirm => 'WATCH AD';
+
+  @override
+  String get watchAdUnavailable =>
+      'The ad is not ready yet. Try again in a moment.';
+
+  @override
+  String get watchAdUndo => 'WATCH AD: UNDO';
+
+  @override
+  String get watchAdShuffle => 'WATCH AD: SHUFFLE';
+
+  @override
+  String get watchAdAddTube => 'WATCH AD: EXTRA TUBE';
+
+  @override
   String powerUpSemantics(String name, int count) {
     return '$name, $count left';
   }

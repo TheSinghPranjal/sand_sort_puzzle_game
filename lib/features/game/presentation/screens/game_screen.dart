@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/game_constants.dart';
+import '../../../../shared/ads/ads_service.dart';
+import '../../../../shared/ads/rewarded_power_up.dart';
 import '../../../../shared/animations/confetti_overlay.dart';
 import '../../../../shared/audio/audio_service.dart';
 import '../../../../shared/widgets/space_background.dart';
@@ -140,6 +142,8 @@ class _GameScreenState extends ConsumerState<GameScreen>
     final now = ref.read(gameControllerProvider);
     if (!mounted || now == null || now.sessionId != session) return;
     final hasNext = s.currentLevel < GameConstants.totalLevelCount;
+    await _showLevelInterstitial();
+    if (!mounted) return;
     final action = await _guardPopup(
       () => showLevelCompletePopup(
         context,
@@ -165,6 +169,17 @@ class _GameScreenState extends ConsumerState<GameScreen>
     }
   }
 
+  /// Full-screen ad at the break after a finished level. Skips immediately
+  /// when nothing is loaded so the player is never blocked.
+  Future<void> _showLevelInterstitial() async {
+    _c.setPaused('ad', true);
+    try {
+      await ref.read(adsServiceProvider).showInterstitialIfReady();
+    } finally {
+      _c.setPaused('ad', false);
+    }
+  }
+
   Future<void> _onTimeUp() async {
     final action = await _guardPopup(() => showTimeUpPopup(context));
     if (!mounted) return;
@@ -181,6 +196,7 @@ class _GameScreenState extends ConsumerState<GameScreen>
     await Future<void>.delayed(const Duration(milliseconds: 400));
     if (!mounted) return;
     final p = s.level.availablePowerUps;
+    final adsSupported = ref.read(adsServiceProvider).supported;
     final action = await _guardPopup(
       () => showStuckPopup(
         context,
@@ -190,6 +206,19 @@ class _GameScreenState extends ConsumerState<GameScreen>
             s.undoHistory.isNotEmpty,
         canShuffle: p.contains(PowerUpType.shuffle) && s.shuffleRemaining > 0,
         canAddTube: p.contains(PowerUpType.addTube) && s.addTubeRemaining > 0,
+        canWatchAdUndo:
+            adsSupported &&
+            p.contains(PowerUpType.undo) &&
+            s.undoRemaining <= 0 &&
+            s.undoHistory.isNotEmpty,
+        canWatchAdShuffle:
+            adsSupported &&
+            p.contains(PowerUpType.shuffle) &&
+            s.shuffleRemaining <= 0,
+        canWatchAdAddTube:
+            adsSupported &&
+            p.contains(PowerUpType.addTube) &&
+            s.addTubeRemaining <= 0,
       ),
     );
     switch (action) {
@@ -199,6 +228,30 @@ class _GameScreenState extends ConsumerState<GameScreen>
         await _c.shuffle();
       case StuckAction.addTube:
         _c.addTube();
+      case StuckAction.watchAdUndo:
+        if (mounted) {
+          await offerRewardedPowerUp(
+            context: context,
+            ref: ref,
+            type: PowerUpType.undo,
+          );
+        }
+      case StuckAction.watchAdShuffle:
+        if (mounted) {
+          await offerRewardedPowerUp(
+            context: context,
+            ref: ref,
+            type: PowerUpType.shuffle,
+          );
+        }
+      case StuckAction.watchAdAddTube:
+        if (mounted) {
+          await offerRewardedPowerUp(
+            context: context,
+            ref: ref,
+            type: PowerUpType.addTube,
+          );
+        }
       case StuckAction.restart:
         _c.restart();
       case StuckAction.dismiss || null:

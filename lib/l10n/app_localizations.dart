@@ -574,6 +574,60 @@ abstract class AppLocalizations {
   /// **'Nothing to undo yet.'**
   String get nothingToUndo;
 
+  /// No description provided for @watchAdTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'WATCH AD?'**
+  String get watchAdTitle;
+
+  /// No description provided for @watchAdBodyUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch a short ad to get 1 extra undo.'**
+  String get watchAdBodyUndo;
+
+  /// No description provided for @watchAdBodyShuffle.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch a short ad to get 1 extra shuffle.'**
+  String get watchAdBodyShuffle;
+
+  /// No description provided for @watchAdBodyAddTube.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch a short ad to get 1 extra tube.'**
+  String get watchAdBodyAddTube;
+
+  /// No description provided for @watchAdConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'WATCH AD'**
+  String get watchAdConfirm;
+
+  /// No description provided for @watchAdUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The ad is not ready yet. Try again in a moment.'**
+  String get watchAdUnavailable;
+
+  /// No description provided for @watchAdUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'WATCH AD: UNDO'**
+  String get watchAdUndo;
+
+  /// No description provided for @watchAdShuffle.
+  ///
+  /// In en, this message translates to:
+  /// **'WATCH AD: SHUFFLE'**
+  String get watchAdShuffle;
+
+  /// No description provided for @watchAdAddTube.
+  ///
+  /// In en, this message translates to:
+  /// **'WATCH AD: EXTRA TUBE'**
+  String get watchAdAddTube;
+
   /// No description provided for @powerUpSemantics.
   ///
   /// In en, this message translates to:

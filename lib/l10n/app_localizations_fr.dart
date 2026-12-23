@@ -301,6 +301,37 @@ class AppLocalizationsFr extends AppLocalizations {
   String get nothingToUndo => 'Rien à annuler pour l\'instant.';
 
   @override
+  String get watchAdTitle => 'VOIR LA PUB ?';
+
+  @override
+  String get watchAdBodyUndo =>
+      'Regardez une courte pub pour obtenir 1 annulation en plus.';
+
+  @override
+  String get watchAdBodyShuffle =>
+      'Regardez une courte pub pour obtenir 1 mélange en plus.';
+
+  @override
+  String get watchAdBodyAddTube =>
+      'Regardez une courte pub pour obtenir 1 tube en plus.';
+
+  @override
+  String get watchAdConfirm => 'VOIR LA PUB';
+
+  @override
+  String get watchAdUnavailable =>
+      'La pub n\'est pas encore prête. Réessayez dans un instant.';
+
+  @override
+  String get watchAdUndo => 'PUB : ANNULER';
+
+  @override
+  String get watchAdShuffle => 'PUB : MÉLANGER';
+
+  @override
+  String get watchAdAddTube => 'PUB : TUBE EN PLUS';
+
+  @override
   String powerUpSemantics(String name, int count) {
     return '$name, $count restants';
   }

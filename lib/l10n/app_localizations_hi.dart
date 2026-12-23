@@ -296,6 +296,37 @@ class AppLocalizationsHi extends AppLocalizations {
   String get nothingToUndo => 'अभी पूर्ववत करने को कुछ नहीं है।';
 
   @override
+  String get watchAdTitle => 'विज्ञापन देखें?';
+
+  @override
+  String get watchAdBodyUndo =>
+      '1 अतिरिक्त पूर्ववत पाने के लिए छोटा विज्ञापन देखें।';
+
+  @override
+  String get watchAdBodyShuffle =>
+      '1 अतिरिक्त मिलाना पाने के लिए छोटा विज्ञापन देखें।';
+
+  @override
+  String get watchAdBodyAddTube =>
+      '1 अतिरिक्त ट्यूब पाने के लिए छोटा विज्ञापन देखें।';
+
+  @override
+  String get watchAdConfirm => 'विज्ञापन देखें';
+
+  @override
+  String get watchAdUnavailable =>
+      'विज्ञापन अभी तैयार नहीं है। थोड़ी देर बाद फिर कोशिश करें।';
+
+  @override
+  String get watchAdUndo => 'विज्ञापन: पूर्ववत';
+
+  @override
+  String get watchAdShuffle => 'विज्ञापन: मिलाएँ';
+
+  @override
+  String get watchAdAddTube => 'विज्ञापन: अतिरिक्त ट्यूब';
+
+  @override
   String powerUpSemantics(String name, int count) {
     return '$name, $count बचे';
   }

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../l10n/l10n.dart';
+import '../../../../shared/ads/ads_service.dart';
+import '../../../../shared/ads/rewarded_power_up.dart';
 import '../../../../shared/audio/audio_service.dart';
 import '../../../../shared/widgets/glossy_button.dart';
 import '../../domain/models/level_config.dart';
@@ -62,7 +64,16 @@ class PowerUpBar extends ConsumerWidget {
     );
     if (available.isEmpty) return const SizedBox.shrink();
     final c = ref.read(gameControllerProvider.notifier);
+    final adsSupported = ref.read(adsServiceProvider).supported;
     final l = context.l10n;
+
+    Future<void> onExhausted(PowerUpType type) async {
+      if (adsSupported) {
+        await offerRewardedPowerUp(context: context, ref: ref, type: type);
+        return;
+      }
+      _feedback(context, PowerUpResult.noUsesLeft, type);
+    }
 
     Widget button(
       PowerUpType type,
@@ -95,8 +106,12 @@ class PowerUpBar extends ConsumerWidget {
           Icons.undo_rounded,
           l.undo,
           undo,
-          undo > 0 && hasHistory,
-          () {
+          (undo > 0 && hasHistory) || (adsSupported && undo <= 0 && hasHistory),
+          () async {
+            if (undo <= 0 && hasHistory) {
+              await onExhausted(PowerUpType.undo);
+              return;
+            }
             _feedback(context, c.undo(), PowerUpType.undo);
           },
         ),
@@ -105,8 +120,12 @@ class PowerUpBar extends ConsumerWidget {
           Icons.shuffle_rounded,
           l.shuffle,
           shuffle,
-          shuffle > 0,
+          shuffle > 0 || adsSupported,
           () async {
+            if (shuffle <= 0) {
+              await onExhausted(PowerUpType.shuffle);
+              return;
+            }
             final r = await c.shuffle();
             if (context.mounted) _feedback(context, r, PowerUpType.shuffle);
           },
@@ -116,8 +135,12 @@ class PowerUpBar extends ConsumerWidget {
           Icons.add_rounded,
           l.addTube,
           add,
-          add > 0,
-          () {
+          add > 0 || adsSupported,
+          () async {
+            if (add <= 0) {
+              await onExhausted(PowerUpType.addTube);
+              return;
+            }
             final r = c.addTube();
             if (r != PowerUpResult.applied) {
               ref.read(audioServiceProvider).play(Sfx.invalid);

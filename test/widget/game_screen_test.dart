@@ -7,6 +7,7 @@ import 'package:sand_sort_puzzle_game/features/game/presentation/screens/game_sc
 import 'package:sand_sort_puzzle_game/features/game/presentation/widgets/tube_view.dart';
 import 'package:sand_sort_puzzle_game/features/settings/settings_repository.dart';
 import 'package:sand_sort_puzzle_game/l10n/app_localizations.dart';
+import 'package:sand_sort_puzzle_game/shared/ads/ads_service.dart';
 import 'package:sand_sort_puzzle_game/storage/local_storage_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -29,12 +30,14 @@ Future<ProviderContainer> _pumpGame(
   WidgetTester tester,
   int level, {
   Map<String, Object>? prefs,
+  AdsService? ads,
 }) async {
   tester.view.physicalSize = const Size(1080, 2340);
   tester.view.devicePixelRatio = 3;
   addTearDown(tester.view.reset);
   final overrides = await testOverrides(
     prefs: prefs ?? _progress(highest: level),
+    ads: ads,
   );
   final container = ProviderContainer(overrides: overrides);
   addTearDown(container.dispose);
@@ -93,6 +96,24 @@ void main() {
     expect(find.text('LEVEL 2'), findsOneWidget);
     expect(c.read(gameControllerProvider)!.moveCount, 0);
     await _frames(tester, 3000); // let confetti finish
+  });
+
+  testWidgets('finishing a level requests an interstitial without blocking', (
+    tester,
+  ) async {
+    final ads = NoOpAdsService();
+    await _pumpGame(tester, 1, ads: ads);
+    await tester.tap(find.byType(TubeView).at(1));
+    await tester.pump(const Duration(milliseconds: 200));
+    await tester.tap(find.byType(TubeView).at(0));
+    await _frames(tester, 1600);
+    await _frames(tester, 1600);
+    expect(find.text('LEVEL COMPLETE!'), findsOneWidget);
+    expect(ads.interstitialShows, 1);
+    await tester.tap(find.text('CONTINUE'));
+    await _frames(tester, 800);
+    expect(find.text('LEVEL 2'), findsOneWidget);
+    expect(ads.interstitialShows, 1);
   });
 
   testWidgets('invalid move shakes and does not count', (tester) async {

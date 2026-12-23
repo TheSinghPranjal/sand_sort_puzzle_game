@@ -1,8 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../features/settings/settings_repository.dart';
 import '../l10n/l10n.dart';
+import '../shared/ads/ads_service.dart';
+import '../shared/ads/banner_ad_bar.dart';
 import '../shared/audio/audio_service.dart';
 import 'router.dart';
 import 'theme.dart';
@@ -20,6 +24,7 @@ class _SandSortAppState extends ConsumerState<SandSortApp>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    unawaited(ref.read(adsServiceProvider).initialize());
   }
 
   @override
@@ -55,6 +60,8 @@ class _SandSortAppState extends ConsumerState<SandSortApp>
       themeAnimationDuration: themeAnimationDuration,
       themeAnimationCurve: themeAnimationCurve,
       routerConfig: ref.watch(routerProvider),
+      builder: (context, child) =>
+          AdsAppShell(child: child ?? const SizedBox.shrink()),
     );
   }
 }
