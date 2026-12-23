@@ -299,6 +299,37 @@ class AppLocalizationsDe extends AppLocalizations {
   String get nothingToUndo => 'Noch nichts rückgängig zu machen.';
 
   @override
+  String get watchAdTitle => 'WERBUNG ANSEHEN?';
+
+  @override
+  String get watchAdBodyUndo =>
+      'Sieh dir eine kurze Werbung an, um 1 extra Rückgängig zu erhalten.';
+
+  @override
+  String get watchAdBodyShuffle =>
+      'Sieh dir eine kurze Werbung an, um 1 extra Mischen zu erhalten.';
+
+  @override
+  String get watchAdBodyAddTube =>
+      'Sieh dir eine kurze Werbung an, um 1 extra Glas zu erhalten.';
+
+  @override
+  String get watchAdConfirm => 'WERBUNG ANSEHEN';
+
+  @override
+  String get watchAdUnavailable =>
+      'Die Werbung ist noch nicht bereit. Versuche es gleich noch einmal.';
+
+  @override
+  String get watchAdUndo => 'WERBUNG: RÜCKGÄNGIG';
+
+  @override
+  String get watchAdShuffle => 'WERBUNG: MISCHEN';
+
+  @override
+  String get watchAdAddTube => 'WERBUNG: EXTRA-GLAS';
+
+  @override
   String powerUpSemantics(String name, int count) {
     return '$name, noch $count';
   }

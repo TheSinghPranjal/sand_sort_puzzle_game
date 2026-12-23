@@ -361,6 +361,27 @@ class GameController extends Notifier<GameState?> {
     return PowerUpResult.applied;
   }
 
+  /// Adds one extra use of [type] after a rewarded ad. Does not apply the
+  /// power-up; the caller does that once the reward is confirmed.
+  PowerUpResult grantPowerUp(PowerUpType type) {
+    final s = state;
+    if (s == null) return PowerUpResult.busy;
+    if (!s.level.availablePowerUps.contains(type)) {
+      return PowerUpResult.unavailable;
+    }
+    state = switch (type) {
+      PowerUpType.undo => s.copyWith(undoRemaining: s.undoRemaining + 1),
+      PowerUpType.shuffle => s.copyWith(
+        shuffleRemaining: s.shuffleRemaining + 1,
+      ),
+      PowerUpType.addTube => s.copyWith(
+        addTubeRemaining: s.addTubeRemaining + 1,
+      ),
+    };
+    _persist();
+    return PowerUpResult.applied;
+  }
+
   // ---------------------------------------------------------------------------
   // Pause / timer
   // ---------------------------------------------------------------------------
@@ -488,7 +509,10 @@ class GameController extends Notifier<GameState?> {
   /// capacity, or it is discarded.
   static bool _isValidBoard(LevelConfig level, List<Tube> tubes) {
     if (tubes.length < level.tubeCount ||
-        tubes.length > level.tubeCount + level.addTubeUses) {
+        tubes.length >
+            level.tubeCount +
+                level.addTubeUses +
+                GameConstants.maxRewardedExtraTubes) {
       return false;
     }
     final expected = <int, int>{};

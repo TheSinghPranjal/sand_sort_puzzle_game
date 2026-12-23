@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:sand_sort_puzzle_game/features/game/data/progress_repository.dart';
 import 'package:sand_sort_puzzle_game/features/game/domain/models/game_state.dart';
+import 'package:sand_sort_puzzle_game/features/game/domain/models/level_config.dart';
 import 'package:sand_sort_puzzle_game/features/game/domain/services/game_rules_service.dart';
 import 'package:sand_sort_puzzle_game/features/game/domain/services/puzzle_solver_service.dart';
 import 'package:sand_sort_puzzle_game/features/game/presentation/controllers/game_controller.dart';
@@ -325,6 +326,17 @@ void main() {
       ctrl().addTube();
       ctrl().addTube();
       expect(ctrl().addTube(), PowerUpResult.noUsesLeft);
+    });
+
+    test('grantPowerUp restores a use after a rewarded ad', () async {
+      await ctrl().startLevel(20);
+      ctrl().addTube();
+      ctrl().addTube();
+      expect(ctrl().addTube(), PowerUpResult.noUsesLeft);
+      expect(ctrl().grantPowerUp(PowerUpType.addTube), PowerUpResult.applied);
+      expect(st().addTubeRemaining, 1);
+      expect(ctrl().addTube(), PowerUpResult.applied);
+      expect(st().tubes.last.isExtraTube, isTrue);
     });
   });
 

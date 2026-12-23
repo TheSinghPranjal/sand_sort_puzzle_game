@@ -4,6 +4,7 @@ import '../../../../app/game_colors.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../shared/widgets/game_popup.dart';
 import '../../../../shared/widgets/glossy_button.dart';
+import '../../domain/models/level_config.dart';
 
 TextStyle _body(BuildContext context) => TextStyle(
   color: context.colors.textMuted,
@@ -57,13 +58,25 @@ Future<bool> confirmRestart(BuildContext context) async {
   return r ?? false;
 }
 
-enum StuckAction { undo, shuffle, addTube, restart, dismiss }
+enum StuckAction {
+  undo,
+  shuffle,
+  addTube,
+  watchAdUndo,
+  watchAdShuffle,
+  watchAdAddTube,
+  restart,
+  dismiss,
+}
 
 Future<StuckAction?> showStuckPopup(
   BuildContext context, {
   required bool canUndo,
   required bool canShuffle,
   required bool canAddTube,
+  bool canWatchAdUndo = false,
+  bool canWatchAdShuffle = false,
+  bool canWatchAdAddTube = false,
 }) => showGamePopup<StuckAction>(
   context,
   dismissible: true,
@@ -86,6 +99,14 @@ Future<StuckAction?> showStuckPopup(
               onTap: () => pop(StuckAction.undo),
             ),
             const SizedBox(height: 10),
+          ] else if (canWatchAdUndo) ...[
+            PillButton(
+              label: l.watchAdUndo,
+              icon: Icons.ondemand_video_rounded,
+              colors: PillButton.purple,
+              onTap: () => pop(StuckAction.watchAdUndo),
+            ),
+            const SizedBox(height: 10),
           ],
           if (canAddTube) ...[
             PillButton(
@@ -95,6 +116,14 @@ Future<StuckAction?> showStuckPopup(
               onTap: () => pop(StuckAction.addTube),
             ),
             const SizedBox(height: 10),
+          ] else if (canWatchAdAddTube) ...[
+            PillButton(
+              label: l.watchAdAddTube,
+              icon: Icons.ondemand_video_rounded,
+              colors: PillButton.purple,
+              onTap: () => pop(StuckAction.watchAdAddTube),
+            ),
+            const SizedBox(height: 10),
           ],
           if (canShuffle) ...[
             PillButton(
@@ -102,6 +131,14 @@ Future<StuckAction?> showStuckPopup(
               icon: Icons.shuffle_rounded,
               colors: PillButton.purple,
               onTap: () => pop(StuckAction.shuffle),
+            ),
+            const SizedBox(height: 10),
+          ] else if (canWatchAdShuffle) ...[
+            PillButton(
+              label: l.watchAdShuffle,
+              icon: Icons.ondemand_video_rounded,
+              colors: PillButton.purple,
+              onTap: () => pop(StuckAction.watchAdShuffle),
             ),
             const SizedBox(height: 10),
           ],
@@ -116,6 +153,46 @@ Future<StuckAction?> showStuckPopup(
     );
   },
 );
+
+/// Asks the player to watch a rewarded ad for one extra power-up use.
+Future<bool?> confirmWatchAd(
+  BuildContext context, {
+  required PowerUpType type,
+}) {
+  final body = switch (type) {
+    PowerUpType.undo => context.l10n.watchAdBodyUndo,
+    PowerUpType.shuffle => context.l10n.watchAdBodyShuffle,
+    PowerUpType.addTube => context.l10n.watchAdBodyAddTube,
+  };
+  return showGamePopup<bool>(
+    context,
+    dismissible: true,
+    builder: (ctx) => GamePanel(
+      title: ctx.l10n.watchAdTitle,
+      onClose: () => Navigator.of(ctx).pop(false),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(body, textAlign: TextAlign.center, style: _body(ctx)),
+          const SizedBox(height: 20),
+          PillButton(
+            label: ctx.l10n.watchAdConfirm,
+            icon: Icons.ondemand_video_rounded,
+            onTap: () => Navigator.of(ctx).pop(true),
+          ),
+          const SizedBox(height: 10),
+          PillButton(
+            label: ctx.l10n.cancel,
+            colors: PillButton.purple,
+            fontSize: 16,
+            height: 48,
+            onTap: () => Navigator.of(ctx).pop(false),
+          ),
+        ],
+      ),
+    ),
+  );
+}
 
 enum TimeUpAction { retry, home }
 

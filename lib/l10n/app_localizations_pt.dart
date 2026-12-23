@@ -301,6 +301,37 @@ class AppLocalizationsPt extends AppLocalizations {
   String get nothingToUndo => 'Nada para desfazer ainda.';
 
   @override
+  String get watchAdTitle => 'VER ANÚNCIO?';
+
+  @override
+  String get watchAdBodyUndo =>
+      'Assista a um anúncio curto para ganhar 1 desfazer extra.';
+
+  @override
+  String get watchAdBodyShuffle =>
+      'Assista a um anúncio curto para ganhar 1 embaralhar extra.';
+
+  @override
+  String get watchAdBodyAddTube =>
+      'Assista a um anúncio curto para ganhar 1 tubo extra.';
+
+  @override
+  String get watchAdConfirm => 'VER ANÚNCIO';
+
+  @override
+  String get watchAdUnavailable =>
+      'O anúncio ainda não está pronto. Tente de novo em instantes.';
+
+  @override
+  String get watchAdUndo => 'VER ANÚNCIO: DESFAZER';
+
+  @override
+  String get watchAdShuffle => 'VER ANÚNCIO: EMBARALHAR';
+
+  @override
+  String get watchAdAddTube => 'VER ANÚNCIO: TUBO EXTRA';
+
+  @override
   String powerUpSemantics(String name, int count) {
     return '$name, restam $count';
   }

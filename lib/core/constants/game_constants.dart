@@ -8,6 +8,9 @@ class GameConstants {
   static const int defaultShuffleUses = 2;
   static const int defaultAddTubeUses = 2;
 
+  /// Extra tubes a player may earn from rewarded ads on top of [addTubeUses].
+  static const int maxRewardedExtraTubes = 8;
+
   /// Levels shipped as solver-verified static data (built offline by
   /// tool/generate_levels.dart).
   static const int curatedLevelCount = 2000;

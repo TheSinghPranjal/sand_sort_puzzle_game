@@ -124,6 +124,15 @@
   "noShufflesLeft": "No shuffles left - restart the level to refill power-ups.",
   "noExtraTubesLeft": "No extra tubes left - restart the level to refill power-ups.",
   "nothingToUndo": "Nothing to undo yet.",
+  "watchAdTitle": "WATCH AD?",
+  "watchAdBodyUndo": "Watch a short ad to get 1 extra undo.",
+  "watchAdBodyShuffle": "Watch a short ad to get 1 extra shuffle.",
+  "watchAdBodyAddTube": "Watch a short ad to get 1 extra tube.",
+  "watchAdConfirm": "WATCH AD",
+  "watchAdUnavailable": "The ad is not ready yet. Try again in a moment.",
+  "watchAdUndo": "WATCH AD: UNDO",
+  "watchAdShuffle": "WATCH AD: SHUFFLE",
+  "watchAdAddTube": "WATCH AD: EXTRA TUBE",
   "powerUpSemantics": "{name}, {count} left",
   "@powerUpSemantics": {
     "placeholders": { "name": { "type": "String" }, "count": { "type": "int" } }
