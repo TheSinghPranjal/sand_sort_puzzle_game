@@ -17,7 +17,10 @@ class AdsService {
   final bool supported;
 
   bool _initialized = false;
-  bool _initializing = false;
+  Future<void>? _initializing;
+
+  /// Outcome of this session's consent flow; null until it has run.
+  bool? _consentAllowsAds;
   bool _disposed = false;
 
   InterstitialAd? _interstitial;
@@ -33,13 +36,17 @@ class AdsService {
   bool get isInterstitialReady => _interstitial != null;
   bool get isRewardedReady => _rewarded != null;
 
-  /// Initializes the Mobile Ads SDK. Consent errors never block ads: if the
-  /// UMP check fails, initialization still proceeds.
+  /// Initializes the Mobile Ads SDK once; concurrent callers share the same
+  /// attempt. A failed consent check does not block ads, but a player who
+  /// still has to answer the consent form gets none.
   Future<void> initialize() async {
-    if (!supported || _initialized || _initializing || _disposed) return;
-    _initializing = true;
+    if (!supported || _initialized || _disposed) return;
+    await (_initializing ??= _initialize());
+  }
+
+  Future<void> _initialize() async {
     try {
-      await _gatherConsent();
+      if (!(_consentAllowsAds ??= await _gatherConsent())) return;
       await MobileAds.instance.initialize();
       if (_disposed) return;
       _initialized = true;
@@ -48,31 +55,39 @@ class AdsService {
     } catch (error, stack) {
       debugPrint('Ads initialize failed: $error\n$stack');
     } finally {
-      _initializing = false;
+      _initializing = null;
     }
   }
 
-  Future<void> _gatherConsent() async {
+  /// Runs the UMP consent flow and returns whether ads may be requested.
+  Future<bool> _gatherConsent() async {
     try {
-      final done = Completer<void>();
+      final updated = Completer<bool>();
       ConsentInformation.instance.requestConsentInfoUpdate(
         ConsentRequestParameters(),
         () {
-          try {
-            ConsentForm.loadAndShowConsentFormIfRequired((_) {
-              if (!done.isCompleted) done.complete();
-            });
-          } catch (_) {
-            if (!done.isCompleted) done.complete();
-          }
+          if (!updated.isCompleted) updated.complete(true);
         },
-        (_) {
-          if (!done.isCompleted) done.complete();
+        (error) {
+          debugPrint('Consent update failed: ${error.message}');
+          if (!updated.isCompleted) updated.complete(false);
         },
       );
-      await done.future.timeout(const Duration(seconds: 8), onTimeout: () {});
+      final ok = await updated.future.timeout(
+        const Duration(seconds: 8),
+        onTimeout: () => false,
+      );
+      if (ok) {
+        // No timeout here: the player may take a while to answer the form.
+        await ConsentForm.loadAndShowConsentFormIfRequired((error) {
+          if (error != null) debugPrint('Consent form: ${error.message}');
+        });
+      }
+      final status = await ConsentInformation.instance.getConsentStatus();
+      return status != ConsentStatus.required;
     } catch (error) {
       debugPrint('Consent check failed; continuing with ads: $error');
+      return true;
     }
   }
 
@@ -258,7 +273,7 @@ class AdsService {
 
 /// No-op stand-in used by widget tests so platform channels stay untouched.
 class NoOpAdsService extends AdsService {
-  NoOpAdsService() : super(supported: false);
+  NoOpAdsService({bool supported = false}) : super(supported: supported);
 
   int interstitialShows = 0;
   int rewardedShows = 0;

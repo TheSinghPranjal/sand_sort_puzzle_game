@@ -18,37 +18,40 @@ Future<bool> offerRewardedPowerUp({
 }) async {
   final ads = ref.read(adsServiceProvider);
   if (!ads.supported) return false;
-  final watch = await confirmWatchAd(context, type: type) ?? false;
-  if (!watch || !context.mounted) return false;
-
   final controller = ref.read(gameControllerProvider.notifier);
+  var granted = false;
+  // Paused from the confirmation on, so timed levels do not tick meanwhile.
   controller.setPaused('ad', true);
   try {
-    final earned = await ads.showRewarded();
-    if (!earned) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(
-            SnackBar(
-              content: Text(context.l10n.watchAdUnavailable),
-              duration: const Duration(seconds: 2),
-            ),
-          );
-      }
-      return false;
+    final watch = await confirmWatchAd(context, type: type) ?? false;
+    if (!watch || !context.mounted) return false;
+    if (await ads.showRewarded()) {
+      granted = controller.grantPowerUp(type) == PowerUpResult.applied;
+    } else if (context.mounted) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(context.l10n.watchAdUnavailable),
+            duration: const Duration(seconds: 2),
+          ),
+        );
     }
-    if (controller.grantPowerUp(type) != PowerUpResult.applied) return false;
-    switch (type) {
-      case PowerUpType.undo:
-        controller.undo();
-      case PowerUpType.shuffle:
-        await controller.shuffle();
-      case PowerUpType.addTube:
-        controller.addTube();
-    }
-    return true;
   } finally {
     controller.setPaused('ad', false);
   }
+  if (!granted) return false;
+
+  // Power-ups are refused while the game is paused, and on Android the ad can
+  // report its dismissal just before the app is resumed. If that never
+  // settles, the granted use stays available on the button.
+  for (var i = 0; i < 20 && controller.isPaused; i++) {
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+  }
+  final result = switch (type) {
+    PowerUpType.undo => controller.undo(),
+    PowerUpType.shuffle => await controller.shuffle(),
+    PowerUpType.addTube => controller.addTube(),
+  };
+  return result == PowerUpResult.applied;
 }

@@ -116,6 +116,50 @@ void main() {
     expect(ads.interstitialShows, 1);
   });
 
+  testWidgets('a rewarded ad adds the extra tube straight away', (
+    tester,
+  ) async {
+    final ads = NoOpAdsService(supported: true)..rewardNext = true;
+    final c = await _pumpGame(tester, 20, ads: ads);
+    final ctrl = c.read(gameControllerProvider.notifier);
+    while (ctrl.addTube() == PowerUpResult.applied) {}
+    await _frames(tester, 600);
+    final before = c.read(gameControllerProvider)!.tubes.length;
+
+    await tester.tap(find.text('ADD TUBE'));
+    await _frames(tester, 600);
+    expect(c.read(gameControllerProvider)!.isPaused, isTrue);
+    await tester.tap(find.text('WATCH AD'));
+    await _frames(tester, 1000);
+
+    final s = c.read(gameControllerProvider)!;
+    expect(ads.rewardedShows, 1);
+    expect(s.tubes.length, before + 1);
+    expect(s.addTubeRemaining, 0);
+    expect(s.isPaused, isFalse);
+  });
+
+  testWidgets('closing a rewarded ad early grants nothing', (tester) async {
+    final ads = NoOpAdsService(supported: true);
+    final c = await _pumpGame(tester, 20, ads: ads);
+    final ctrl = c.read(gameControllerProvider.notifier);
+    while (ctrl.addTube() == PowerUpResult.applied) {}
+    await _frames(tester, 600);
+    final before = c.read(gameControllerProvider)!.tubes.length;
+
+    await tester.tap(find.text('ADD TUBE'));
+    await _frames(tester, 600);
+    await tester.tap(find.text('WATCH AD'));
+    await _frames(tester, 1000);
+
+    final s = c.read(gameControllerProvider)!;
+    expect(ads.rewardedShows, 1);
+    expect(s.tubes.length, before);
+    expect(s.addTubeRemaining, 0);
+    expect(s.isPaused, isFalse);
+    await _frames(tester, 3000); // let the snack bar time out
+  });
+
   testWidgets('invalid move shakes and does not count', (tester) async {
     final c = await _pumpGame(tester, 3);
     await tester.tap(find.byType(TubeView).at(0));

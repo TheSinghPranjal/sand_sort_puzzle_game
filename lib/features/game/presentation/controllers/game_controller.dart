@@ -388,6 +388,8 @@ class GameController extends Notifier<GameState?> {
 
   /// Pauses for [reason] ('settings', 'lifecycle', ...). The game resumes only
   /// when every reason has been cleared.
+  bool get isPaused => state?.isPaused ?? false;
+
   void setPaused(String reason, bool paused) {
     paused ? _pauseReasons.add(reason) : _pauseReasons.remove(reason);
     final s = state;

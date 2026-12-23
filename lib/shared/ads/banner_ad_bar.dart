@@ -99,7 +99,9 @@ class _BannerAdBarState extends ConsumerState<BannerAdBar> {
   Widget build(BuildContext context) {
     if (!_ads.supported) return const SizedBox.shrink();
     final width = MediaQuery.sizeOf(context).width.truncate();
-    if (_banner == null && !_loading) {
+    // While a retry is pending, rebuilds must not cut the backoff short.
+    final retryPending = _retry?.isActive ?? false;
+    if (_banner == null && !_loading && !retryPending) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) unawaited(_load(width));
       });
