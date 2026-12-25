@@ -53,6 +53,8 @@ app.*.map.json
 *.der
 key.properties
 **/key.properties
+android/key.properties
+android/app/keystore/
 *.env
 .env*
 **/google-services.json
